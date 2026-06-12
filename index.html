@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuantumEstate - QML House Price Predictor</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Background animated blur nodes -->
+    <div class="blur-circle blur-1"></div>
+    <div class="blur-circle blur-2"></div>
+    <div class="blur-circle blur-3"></div>
+
+    <div class="app-container">
+        <!-- Sidebar / Header Area -->
+        <header class="main-header">
+            <div class="logo">
+                <i class="fa-solid fa-atom logo-icon"></i>
+                <span class="logo-text">Quantum<span class="logo-highlight">Estate</span></span>
+            </div>
+            <p class="tagline">Next-Generation Real Estate Valuation Powered by Quantum Machine Learning</p>
+            
+            <!-- Quantum Engine Metrics -->
+            <div class="metrics-panel glass-card">
+                <h3 class="panel-title"><i class="fa-solid fa-microchip"></i> Quantum Engine Status</h3>
+                
+                <div class="status-indicator">
+                    <span class="status-label">Model Status</span>
+                    <span id="model-status-badge" class="badge badge-loading">
+                        <i class="fa-solid fa-circle-notch fa-spin"></i> Initializing
+                    </span>
+                </div>
+                
+                <div class="metric-row">
+                    <span class="metric-label">Algorithm</span>
+                    <span class="metric-value">QSVR (Quantum SVR)</span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-label">Feature Map</span>
+                    <span class="metric-value">ZZFeatureMap (Reps=1)</span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-label">Quantum Kernel</span>
+                    <span class="metric-value">Fidelity Quantum Kernel</span>
+                </div>
+                <div class="metric-row">
+                    <span class="metric-label">Mean Absolute Error</span>
+                    <span id="mae-value" class="metric-value font-highlight">-- Lakhs</span>
+                </div>
+            </div>
+
+            <!-- QML Concept brief -->
+            <div class="concept-panel glass-card">
+                <h3 class="panel-title"><i class="fa-solid fa-circle-info"></i> How it Works</h3>
+                <p class="concept-text">
+                    Classical house attributes are mapped into a high-dimensional quantum Hilbert Space using a 2-qubit <strong>ZZFeatureMap</strong>. A <strong>FidelityQuantumKernel</strong> computes similarity matrices via quantum state transitions, enabling the <strong>QSVR</strong> to solve regression boundaries that are classically intractable.
+                </p>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Predictor Card -->
+            <section class="predictor-section glass-card">
+                <h2 class="section-title"><i class="fa-solid fa-sliders"></i> Input House Specifications</h2>
+                <form id="prediction-form" class="prediction-form">
+                    <div class="form-grid">
+                        <!-- Area Input -->
+                        <div class="form-group">
+                            <label for="area-input">
+                                <span><i class="fa-solid fa-maximize"></i> Property Area (sq ft)</span>
+                            </label>
+                            <input type="number" id="area-input" name="area" min="100" value="1500" class="styled-number-input" placeholder="e.g. 1500" required>
+                        </div>
+
+                        <!-- Bedrooms Input -->
+                        <div class="form-group">
+                            <label for="bedrooms-input">
+                                <span><i class="fa-solid fa-bed"></i> Bedrooms</span>
+                            </label>
+                            <input type="number" id="bedrooms-input" name="bedrooms" min="1" value="3" class="styled-number-input" placeholder="e.g. 3" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn btn-primary">
+                        <span class="btn-content">
+                            <i class="fa-solid fa-atom"></i> Run Quantum Estimation
+                        </span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Results & Visualization -->
+            <div class="dashboard-grid">
+                <!-- Result Display Card -->
+                <section class="result-card glass-card">
+                    <h2 class="section-title"><i class="fa-solid fa-receipt"></i> Valuation Report</h2>
+                    <div class="result-display-wrapper">
+                        <div id="result-placeholder" class="result-placeholder">
+                            <i class="fa-solid fa-chart-line placeholder-icon"></i>
+                            <p>Adjust the specifications above and run estimation to see quantum predictions.</p>
+                        </div>
+                        <div id="result-content" class="result-content hidden">
+                            <div class="predicted-price-container">
+                                <span class="currency-label">Estimated Valuation</span>
+                                <div class="price-value-wrapper">
+                                    <span class="currency-symbol">₹</span>
+                                    <h1 id="predicted-price" class="price-value">00.00</h1>
+                                    <span class="price-unit">Lakhs</span>
+                                </div>
+                            </div>
+                            <div class="result-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">Area Scaled</span>
+                                    <span id="detail-area-scaled" class="detail-value">0.00</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Bedrooms Scaled</span>
+                                    <span id="detail-bedrooms-scaled" class="detail-value">0.00</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Quantum Space</span>
+                                    <span class="detail-value text-glow">2-Qubit Register</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Visualization Card -->
+                <section class="chart-card glass-card">
+                    <h2 class="section-title"><i class="fa-solid fa-chart-scatter"></i> Hilbert Space vs Price Mapping</h2>
+                    <div class="chart-container">
+                        <canvas id="datasetChart"></canvas>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>Quantum Estate Prediction &bull; Built with Qiskit Machine Learning QSVR</p>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
